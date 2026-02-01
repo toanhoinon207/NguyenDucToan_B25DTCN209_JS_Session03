@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý phản hồi bạn đọc</title>
+</head>
+    <body>
+        <script>
+            let sum=0;
+            let mild=0;
+            let medium=0;
+            let serious=0;
+            let suggest=0;
+            let positiveFb=0;
+            while(true){
+                let feedback=prompt("Có khiếu nại/phản hồi mới từ bạn đọc không? (có/không)");
+                if (!feedback) continue;
+                if (feedback==="không"){
+                    break;
+                }
+                if(feedback!=="có"){
+                    alert("Vui lòng nhập 'có' hoặc 'không'");
+                    continue;
+                }
+                let name;
+                do {
+                    name=prompt("Tên bạn đọc (không được để trống):");
+                } while(!name||name.trim()==="");
+                let id=prompt("Mã thẻ bạn đọc (có thể để trống):");
+                let type=Number(prompt("Loại phản hồi:\n1 - Phàn nàn / Khiếu nại\n2 - Đề xuất cải thiện\n3 - Phản hồi tích cực"));
+                let severity=null;
+                if (type===1){
+                    severity=Number(prompt("Mức độ nghiêm trọng:\n1 - Nhẹ\n2 - Trung bình\n3 - Nghiêm trọng"));
+                }
+                let content=prompt("Nội dung ngắn gọn:");
+                sum++;
+                if(type===1&&severity===3){
+                    serious++;
+                    console.log("→ Chuyển ngay lãnh đạo - Khiếu nại nghiêm trọng");
+                }else if(type===1&&severity===2){
+                    medium++;
+                    console.log("→ Ghi nhận, sẽ xử lý trong ngày - Khiếu nại trung bình");
+                }else if(type=== 1&&severity===1){
+                    mild++;
+                    console.log("→ Xử lý ngay tại quầy - Khiếu nại nhẹ");
+                }else if(type===2){
+                    suggest++;
+                    console.log("→ Cảm ơn! Đề xuất đã được ghi nhận");
+                }else if(type===3){
+                    positiveFb++;
+                    console.log("→ Cảm ơn bạn đã phản hồi tích cực!");
+                }else{
+                    console.log("→ Dữ liệu không hợp lệ");
+                    sum--;
+                }
+            }
+            console.log(`--- BÁO CÁO TỔNG HỢP CUỐI CA ---
+Tổng số phản hồi/khiếu nại: ${sum}
+Khiếu nại nghiêm trọng (mức 3): ${serious}
+Khiếu nại trung bình (mức 2): ${medium}
+Khiếu nại nhẹ (mức 1): ${mild}
+Đề xuất cải thiện: ${suggest});
+Phản hồi tích cực: ${positiveFb}`);
+        </script>
+    </body>
+</html>

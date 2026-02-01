@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Session03_BTVN02</title>
+    </head>
+    <body>
+        <script>
+            let turn=parseInt(prompt("Hôm nay có bao nhiêu lượt trả sách?"));
+            let sum=0;
+            let late=0;
+            for(let i=1;i<=turn;i++){
+                console.log(`LƯỢT MƯỢN THỨ ${i}`);
+                let name=prompt("Nhập tên người trả:");
+                let book=prompt("Nhập tên sách:");
+                let day;
+                do{
+                    day=parseInt(prompt("Nhập số ngày đã mượn thực tế (>=1):"));
+                }while(day<1);
+                if(day<=14){
+                    console.log("Trả đúng hạn");
+                }else if(day<=21){
+                    console.log(`Trả muộn nhẹ
+Phạt nhắc nhở`);
+                    late++;
+                }else{
+                    console.log(`Quá hạn nghiêm trọng
+Cần ghi biên bản phạt`);
+                    late++;
+                }
+                sum++;
+            }
+            console.log(`
+    --- THỐNG KÊ ---
+    Tổng số lượt trả sách: ${sum}
+    Số lượt trả muộn (≥ 15 ngày): ${late}`);
+        </script>
+    </body>
+</html>

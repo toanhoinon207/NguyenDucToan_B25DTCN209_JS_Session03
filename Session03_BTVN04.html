@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Session03_BTVN03</title>
+    </head>
+    <body>
+        <script>
+            let lost=0;
+            let outOfStock=0;
+            let sum=0;
+            let manyStock=0;
+            let normalStock=0;
+            while(true){
+                let check=prompt("Tiếp tục kiểm kê sách tiếp theo? (có/không)");
+                if(extend==="không"){
+                    break;
+                }
+                let id;
+                do{
+                    id=prompt("Nhập mã sách (không để trống):");
+                }while(id==="");
+                let name=prompt("Nhập tên sách:");
+                let qty;
+                do{
+                    qty=parseInt(prompt("Nhập số lượng thực tế đang có trong kho (≥ 0):"));
+                }while(qty<0);
+                let status;
+                do{
+                    status=parseInt(prompt("Nhập tình trạng sách (1-Bình thường/2-Mất):"));
+                }while(status!==1&&status!==2);
+                if (status === 2) {
+                    console.log("Sách mất");
+                    lost++;
+                }else if (qty === 0) {
+                    console.log("Sách hết hàng");
+                    outOfStock++;
+                } else if (qty >= 10) {
+                    console.log("Sách tồn kho nhiều");
+                    manyStock++;
+                } else {
+                    console.log("Sách tồn kho bình thường");
+                    normalStock++;
+                }
+                sum++;
+            }
+            console.log(`
+    --- BÁO CÁO ---
+    Tổng số sách đã kiểm kê: ${sum} cuốn
+    Số sách mất: ${lost} cuốn
+    Số sách hết hàng:  ${outOfStock} cuốn`);
+        </script>
+    </body>
+</html>

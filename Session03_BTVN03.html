@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Session03_BTVN03</title>
+    </head>
+    <body>
+        <script>
+            let success=0;
+            let fail=0;
+            while(true){
+                let extend=prompt("Có yêu cầu gia hạn mới không? (có/không)");
+                if(extend==="không"){
+                    break;
+                }
+                let name=prompt("Nhập tên bạn đọc:");
+                let book=prompt("Nhập tên sách:");
+                let now=parseInt(prompt("Nhập số ngày đã mượn hiện tại (≥ 1):"));
+                let bonus=parseInt(prompt("Nhập số ngày muốn gia hạn thêm (≥ 1):"));
+                let sum=now+bonus;
+                if(sum>60){
+                    console.log("Không được gia hạn: Tổng thời gian vượt quá 60 ngày tối đa");
+                    fail++;
+                }else if(now>45){
+                    console.log("Không được gia hạn: Đã mượn quá lâu (>45 ngày)");
+                    fail++;
+                }else if(sum<=30){
+                    console.log("Gia hạn thành công");
+                    success++;
+                }else{
+                    console.log("Không thể gia hạn");
+                    fail++;
+                }
+            }
+            console.log(`
+    --- THỐNG KÊ ---
+    Số lần gia hạn thành công: ${success}
+    Số lần gia hạn không thành công: ${fail}`);
+        </script>
+    </body>
+</html>

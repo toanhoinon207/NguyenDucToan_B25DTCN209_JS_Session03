@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý thư viện</title>
+</head>
+    <body>
+        <script>
+            const correctPass="admin123";
+            let turn=0;
+            let password;
+            while(true){
+                password=prompt("Nhập mật khẩu:");
+                turn++;
+                if(password===correctPass){
+                    console.log("Đăng nhập thành công");
+                    break;
+                }else{
+                    alert("Mật khẩu sai!");
+                }
+                if(turn>=3){
+                    console.log("Hệ thống bị khóa");
+                    break;
+                }
+            }
+            if(password!==correctPass){
+                throw new Error("STOP");
+            }
+            while(true){
+                let choice=Number(prompt(
+                    "--- MENU ---\n" +
+                    "1. Nhập lô sách mới\n" +
+                    "2. Vẽ sơ đồ kệ sách\n" +
+                    "3. Thoát\n" +
+                    "Chọn chức năng (1-3):"
+                ));
+                switch(choice){
+                    case 1:
+                        let qty=Number(prompt("Bạn muốn nhập bao nhiêu cuốn sách?"));
+                        let total=0;
+                        for(let i=1;i<=qty;i++){
+                            let price=Number(prompt("Nhập giá tiền cuốn sách thứ "+i));
+                            if (price<=0){
+                                console.log("Giá không hợp lệ, bỏ qua cuốn này");
+                                continue;
+                            }
+                            total+=price;
+                        }
+                        console.log(`Tổng giá trị nhập kho đợt này là: ${total}`);
+                        break;
+                    case 2:
+                        for(let area=1;area<=3;area++){
+                            for (let bookShelf=1; bookShelf<=5;bookShelf++){
+                                if(area===2&&bookShelf===3){
+                                    console.log("Khu vực 2 - Kệ 3 (Đang sửa chữa)");
+                                    continue;
+                                }
+                                console.log(`Khu vực: ${area} - Kệ: ${bookShelf}`);
+                            }
+                        }
+                        break;
+                    case 3:
+                        console.log("Hẹn gặp lại!");
+                        break;
+                    default:
+                        alert("Lựa chọn không hợp lệ!");
+                }
+                if(choice===3){
+                    break;
+                }
+            }
+        </script>
+    </body>
+</html>
